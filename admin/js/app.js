@@ -38,19 +38,19 @@ async function boot(){
  $("userName").textContent=p.full_name||user.email;showApp();await refresh();
 }
 async function refresh(){await Promise.all([loadRooms(),loadBlogs()]);render();}
-async function loadRooms(){const {data,error}=await db.from("rooms").select("id,slug,name,normal_price,weekend_price,is_active,sort_order").order("sort_order").order("name");if(error){toast("Rooms: "+error.message);rooms=[];}else rooms=data||[];}
+async function loadRooms(){const {data,error}=await db.from("rooms").select("id,slug,name,price,is_active,sort_order").order("sort_order").order("name");if(error){toast("Rooms: "+error.message);rooms=[];}else rooms=data||[];}
 async function loadBlogs(){const {data,error}=await db.from("blogs").select("id,title,slug,status,updated_at,excerpt,content,featured_image_url,seo_title,meta_description").order("updated_at",{ascending:false});if(error){toast("Blogs: "+error.message);blogs=[];}else blogs=data||[];}
 function render(){
  $("statRooms").textContent=rooms.filter(x=>x.is_active).length;$("statRates").textContent=rooms.length;
  $("statPublished").textContent=blogs.filter(x=>x.status==="Published").length;$("statDrafts").textContent=blogs.filter(x=>x.status==="Draft").length;
- $("dashRooms").innerHTML=rooms.map(r=>`<tr><td>${esc(r.name)}</td><td>₹${Number(r.normal_price).toLocaleString("en-IN")}</td><td>₹${Number(r.weekend_price).toLocaleString("en-IN")}</td></tr>`).join("")||'<tr><td colspan="3" class="empty">No room records yet.</td></tr>';
- $("pricingTable").innerHTML=rooms.map(r=>`<tr><td>${esc(r.name)}<br><small>${esc(r.slug)}</small></td><td><input type="number" min="0" id="normal-${r.id}" value="${r.normal_price}"></td><td><input type="number" min="0" id="weekend-${r.id}" value="${r.weekend_price}"></td><td>${r.is_active?"Available":"Unavailable"}</td><td><button data-save="${r.id}">Save</button></td></tr>`).join("")||'<tr><td colspan="5" class="empty">No rooms in database. Add room records in Supabase first.</td></tr>';
+ $("dashRooms").innerHTML=rooms.map(r=>`<tr><td>${esc(r.name)}</td><td>₹${Number(r.price).toLocaleString("en-IN")}</td></tr>`).join("")||'<tr><td colspan="2" class="empty">No room records yet.</td></tr>';
+ $("pricingTable").innerHTML=rooms.map(r=>`<tr><td>${esc(r.name)}<br><small>${esc(r.slug)}</small></td><td><input type="number" min="0" step="1" id="price-${r.id}" value="${r.price}"></td><td>${r.is_active?"Available":"Unavailable"}</td><td><button data-save="${r.id}">Save</button></td></tr>`).join("")||'<tr><td colspan="4" class="empty">No rooms in database. Add room records in Supabase first.</td></tr>';
  $("blogsTable").innerHTML=blogs.map(b=>`<tr><td>${esc(b.title)}</td><td>${esc(b.status)}</td><td>${b.updated_at?new Date(b.updated_at).toLocaleDateString():"—"}</td><td><button data-edit="${b.id}">Edit</button> <button data-del="${b.id}">Delete</button></td></tr>`).join("")||'<tr><td colspan="4" class="empty">No blog posts yet.</td></tr>';
  document.querySelectorAll("[data-save]").forEach(b=>b.onclick=()=>saveRoom(b.dataset.save));
  document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openBlog(blogs.find(x=>x.id===b.dataset.edit)));
  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>deleteBlog(b.dataset.del));
 }
-async function saveRoom(id){const normal=Number($("normal-"+id).value),weekend=Number($("weekend-"+id).value);if(normal<0||weekend<0||!Number.isFinite(normal)||!Number.isFinite(weekend)){toast("Enter valid prices.");return;}const {error}=await db.from("rooms").update({normal_price:normal,weekend_price:weekend}).eq("id",id);if(error)toast(error.message);else{toast("Room prices saved.");await refresh();}}
+async function saveRoom(id){const price=Number($("price-"+id).value);if(!Number.isFinite(price)||price<0){toast("Enter a valid price.");return;}const {error}=await db.from("rooms").update({price}).eq("id",id);if(error)toast(error.message);else{toast("Room price saved.");await refresh();}}
 function openBlog(b=null){$("blogForm").reset();$("blogId").value=b?.id||"";$("blogDialogHeading").textContent=b?"Edit blog":"New blog";$("blogTitle").value=b?.title||"";$("blogSlug").value=b?.slug||"";$("blogExcerpt").value=b?.excerpt||"";$("blogContent").value=b?.content||"";$("blogImage").value=b?.featured_image_url||"";$("seoTitle").value=b?.seo_title||"";$("metaDescription").value=b?.meta_description||"";$("blogStatus").value=b?.status||"Draft";$("blogDialog").showModal();}
 $("newBlogBtn").onclick=()=>openBlog();$("cancelBlogBtn").onclick=()=>$("blogDialog").close();
 $("blogTitle").addEventListener("input",()=>{if(!$("blogId").value)$("blogSlug").value=slugify($("blogTitle").value)});
