@@ -1,1 +1,40 @@
+
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f7f7f3;color:#17352f;font-family:"DM Sans",sans-serif}a{color:inherit;text-decoration:none}.site-header{height:88px;padding:0 6.5%;display:flex;align-items:center;justify-content:space-between;background:#fbfbf8;border-bottom:1px solid #e8ece6;position:sticky;top:0;z-index:10}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#173b34;color:#e8c99a;font-family:"Playfair Display",serif;font-weight:700}.brand strong,.brand small{display:block;letter-spacing:.11em}.brand strong{font-size:11px}.brand small{font-size:8px;color:#7b8a82;margin-top:5px}.site-header nav{display:flex;align-items:center;gap:34px;font-size:12px;color:#5b6b64}.site-header nav a.active{color:#173b34;font-weight:700}.nav-cta{background:#173b34;color:white!important;padding:14px 19px;border-radius:3px}.nav-cta span{margin-left:12px;color:#e8c99a}.journal-hero{min-height:570px;padding:78px 9% 76px;display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center;background:#edf1e9}.eyebrow{font-size:10px;font-weight:700;letter-spacing:.18em;color:#8a7656}.eyebrow i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#c49a5b;margin-right:9px}.hero-copy h1,.section-heading h2,.stay-banner h2,.post-header h1{font-family:"Playfair Display",serif;font-weight:600;letter-spacing:-.04em}.hero-copy h1{font-size:clamp(48px,6vw,78px);line-height:1.04;margin:25px 0}.hero-copy h1 em,.stay-banner h2 em{color:#a77c48;font-weight:600}.hero-copy p{max-width:430px;color:#68776f;font-size:15px;line-height:1.9}.text-link{display:inline-flex;gap:22px;margin-top:27px;padding-bottom:9px;border-bottom:1px solid #b6a17f;font-size:12px;font-weight:700}.hero-art{height:400px;position:relative}.hero-image{height:100%;background:linear-gradient(180deg,rgba(12,42,35,.03),rgba(12,42,35,.2)),url("images/skg-24.jpeg") center/cover no-repeat;border-radius:2px}.image-note{position:absolute;bottom:-20px;left:-28px;background:#173b34;color:white;padding:18px 24px;min-width:230px;box-shadow:0 15px 35px #102b241c}.image-note span,.image-note strong{display:block}.image-note span{font-size:8px;letter-spacing:.18em;color:#d6bd92}.image-note strong{font-family:"Playfair Display",serif;font-size:18px;margin-top:7px}.journal-content{max-width:1180px;margin:auto;padding:100px 30px 115px}.section-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:48px}.section-heading h2{font-size:48px;margin:12px 0 0}.section-heading h2 span{color:#b58b54}.section-heading p{color:#78857e;font-size:13px}.toolbar{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #dfe5dd;border-bottom:1px solid #dfe5dd;padding:17px 0;margin-bottom:28px}.filter-label{font-size:11px;font-weight:700;letter-spacing:.08em}.search-box{display:flex;align-items:center;gap:10px;border:1px solid #dce2da;background:white;padding:9px 13px;width:250px}.search-box span{font-size:21px;color:#9b835f}.search-box input{border:0;outline:0;width:100%;font:12px "DM Sans";background:transparent}.blog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}.story-card{background:#fff;animation:rise .45s both;box-shadow:0 8px 30px #19392e08}.story-image{height:230px;display:block;position:relative;overflow:hidden;background:#dce5dc}.story-image img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.story-card:hover .story-image img{transform:scale(1.05)}.story-image.no-image{display:grid;place-items:center;color:#75867d;font-size:10px;letter-spacing:.2em}.image-arrow{position:absolute;right:14px;bottom:14px;background:#fff;width:34px;height:34px;display:grid;place-items:center;border-radius:50%}.story-info{padding:24px 24px 27px}.story-date{font-size:9px;color:#9b835f;letter-spacing:.12em;text-transform:uppercase}.story-info h3{font:600 23px/1.25 "Playfair Display",serif;margin:13px 0}.story-info p{font-size:12px;line-height:1.8;color:#78857e;min-height:44px}.read-link{display:inline-block;margin-top:15px;font-size:11px;font-weight:700;border-bottom:1px solid #c8b18b;padding-bottom:7px}.read-link span{margin-left:12px}.loading-card,.empty-state,.load-error{grid-column:1/-1;padding:55px 20px;text-align:center;color:#718078;background:#fff;font-size:13px}.empty-state span{font-size:25px;color:#b58b54}.empty-state h3{font:600 27px "Playfair Display";color:#173b34;margin:12px}.empty-state p{font-size:13px}.stay-banner{background:#173b34;color:#fff;padding:65px 9%;display:flex;align-items:center;justify-content:space-between}.stay-banner .eyebrow{color:#d6bd92}.stay-banner h2{font-size:42px;line-height:1.1;margin:15px 0 0}.stay-banner a{padding:16px 22px;border:1px solid #8d9b91;font-size:12px}.stay-banner a span{color:#e2c99c;margin-left:20px}.site-footer{padding:35px 6.5%;display:flex;justify-content:space-between;align-items:center;background:#f7f7f3;color:#78857e;font-size:10px}.site-footer p{letter-spacing:.04em}.post-main{max-width:900px;margin:55px auto 110px;padding:0 24px}.back-link{font-size:12px;color:#8b7656;font-weight:700}.post-header{text-align:center;padding:65px 0 40px}.post-header h1{font-size:clamp(38px,6vw,64px);line-height:1.1;margin:20px 0}.post-header p{max-width:650px;margin:auto;color:#718078;line-height:1.8}.post-cover{width:100%;max-height:520px;object-fit:cover}.post-content{max-width:720px;margin:55px auto;font-size:16px;line-height:1.95;color:#43564d}.post-content h1,.post-content h2,.post-content h3{font-family:"Playfair Display",serif;color:#173b34;line-height:1.25;margin:1.8em 0 .7em}.post-content img{max-width:100%;height:auto;border-radius:3px}.post-content a{color:#9a7445;text-decoration:underline}.post-content blockquote{border-left:3px solid #bd9864;padding:5px 22px;color:#718078;margin:28px 0}.post-content ul,.post-content ol{padding-left:25px}.post-content table{border-collapse:collapse;width:100%}.post-content td,.post-content th{border:1px solid #dce2da;padding:9px;text-align:left}@keyframes rise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}@media(max-width:800px){.site-header{height:auto;min-height:75px;padding:15px 5%;align-items:flex-start;gap:15px}.site-header nav{gap:13px;flex-wrap:wrap;justify-content:flex-end;font-size:10px}.site-header nav a:nth-child(2),.site-header nav a:nth-child(3){display:none}.nav-cta{padding:10px 12px}.journal-hero{grid-template-columns:1fr;padding:55px 7%;gap:45px}.hero-art{height:300px;margin-left:15px}.journal-content{padding:70px 6%}.section-heading{display:block}.section-heading p{margin-top:15px}.blog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.story-image{height:190px}.story-info{padding:18px}.story-info h3{font-size:20px}.stay-banner{padding:50px 7%;gap:25px}.stay-banner h2{font-size:34px}}@media(max-width:540px){.brand strong{font-size:9px}.brand small{font-size:7px}.site-header nav{gap:10px}.site-header nav a:first-child{display:none}.journal-hero{padding-top:45px}.hero-copy h1{font-size:49px}.hero-art{height:245px}.section-heading h2{font-size:39px}.toolbar{align-items:flex-start;gap:15px;flex-direction:column}.search-box{width:100%}.blog-grid{grid-template-columns:1fr}.story-image{height:230px}.stay-banner{display:block}.stay-banner a{display:inline-block;margin-top:25px}.site-footer{display:block;line-height:2.2}.site-footer p{margin:15px 0}.post-header{padding:45px 0 30px}.post-content{font-size:15px;margin-top:35px}}
+/* Sri Krishna Grand Logo */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-logo {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.brand strong {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+}
+
+.brand small {
+    display: block;
+    font-size: 8px;
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+.site-footer .brand-logo {
+    width: 75px;
+    height: 75px;
+}
+
+@media (max-width: 600px) {
+    .brand-logo {
+        width: 48px;
+        height: 48px;
+    }
+}
