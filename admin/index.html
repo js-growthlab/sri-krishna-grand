@@ -4,6 +4,12 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sri Krishna Grand | Admin</title>
 <link rel="stylesheet" href="css/style.css">
+<style>
+#blogToolbar{border:1px solid #cbd9cf;border-radius:8px 8px 0 0;background:#f7faf7}
+#blogContentEditor{min-height:280px;border:1px solid #cbd9cf;border-top:0;border-radius:0 0 8px 8px;background:#fff;color:#163832}
+#blogContentEditor .ql-editor{min-height:280px;font-size:15px;line-height:1.7}
+.ql-snow .ql-stroke{stroke:#163832}.ql-snow .ql-fill{fill:#163832}
+</style>
 </head>
 <body>
 <section id="loginScreen" class="login-screen">
@@ -55,7 +61,16 @@
  <label>Title</label><input id="blogTitle" required>
  <label>Slug</label><input id="blogSlug" required>
  <label>Excerpt</label><textarea id="blogExcerpt"></textarea>
- <label>Content</label><textarea id="blogContent" rows="7" required></textarea>
+ <label>Content</label>
+ <div id="blogToolbar">
+  <span class="ql-formats"><select class="ql-header"><option selected></option><option value="1"></option><option value="2"></option><option value="3"></option></select></span>
+  <span class="ql-formats"><button class="ql-bold"></button><button class="ql-italic"></button><button class="ql-underline"></button></span>
+  <span class="ql-formats"><button class="ql-list" value="ordered"></button><button class="ql-list" value="bullet"></button></span>
+  <span class="ql-formats"><button class="ql-align" value=""></button><button class="ql-align" value="center"></button></span>
+  <span class="ql-formats"><button class="ql-link"></button><button class="ql-image"></button></span>
+  <span class="ql-formats"><button class="ql-clean"></button></span>
+ </div>
+ <div id="blogContentEditor"></div>
  <label>Featured image URL / GitHub path</label><input id="blogImage">
  <label>SEO title</label><input id="seoTitle">
  <label>Meta description</label><textarea id="metaDescription"></textarea>
@@ -63,6 +78,8 @@
  <div class="row"><button type="button" id="cancelBlogBtn">Cancel</button><button class="primary" id="saveBlogBtn" type="submit">Save blog</button></div>
 </form></dialog>
 <div id="toast" class="toast" role="status"></div>
+<link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/config.js"></script><script src="js/app.js"></script>
 </body></html>
