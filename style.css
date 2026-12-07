@@ -1134,3 +1134,15 @@ Tablet
 .loader.is-hidden{ opacity:0; visibility:hidden; }
 .loader-mark{ width:54px; height:54px; border-radius:50%; background:var(--arc); animation:pulseLoader 1.1s ease-in-out infinite; }
 @keyframes pulseLoader{ 0%,100%{ transform:scale(0.85); opacity:0.7;} 50%{ transform:scale(1.05); opacity:1;} }
+
+
+/* Admin Navigation Link */
+.nav-links .admin-link {
+    color: #C49A52;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+.nav-links .admin-link:hover {
+    color: #E0B968;
+}
