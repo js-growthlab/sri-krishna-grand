@@ -1,3 +1,34 @@
 *{box-sizing:border-box}body{margin:0;font:15px/1.5 Arial,sans-serif;color:#163832;background:#f3f7f3}button,input,textarea,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}.login-screen{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,#051f20,#163832 55%,#8eb69b)}.auth-card{width:min(420px,100%);padding:34px;border:1px solid #ffffff55;border-radius:22px;background:#0b2b26eF;color:#fff;box-shadow:0 24px 70px #001b1866}.brand{text-align:center;font-weight:800;font-size:18px;margin-bottom:28px;color:#daf1de}.brand span{display:block}.brand small{display:block;font-size:9px;letter-spacing:3px;color:#8eb69b}.auth-card h1{font-size:25px;margin:0}.auth-card p{color:#c5d9ce;margin:4px 0 22px}.auth-card label,dialog label{display:block;font-size:13px;font-weight:700;margin:14px 0 5px}.auth-card input,dialog input,dialog textarea,dialog select{width:100%;padding:12px;border:1px solid #8eb69b88;border-radius:9px;background:#ffffff12;color:inherit}.auth-card input{color:#fff}.primary{border:0;border-radius:9px;padding:12px 18px;background:linear-gradient(90deg,#8eb69b,#36b878);color:#082a22;font-weight:800}.auth-card .primary{width:100%;margin-top:20px}.link-button{display:block;margin:12px auto 0;border:0;background:none;color:#daf1de;text-decoration:underline}.error{min-height:22px;margin-top:12px;color:#ffd1c9;font-size:13px}.app{min-height:100vh;display:flex}.sidebar{width:245px;background:#051f20;color:#daf1de;padding:24px;display:flex;flex-direction:column;gap:12px}.sidebar .brand{text-align:left;margin-bottom:24px}.sidebar button{padding:13px;text-align:left;border:0;border-radius:8px;background:transparent;color:#daf1de}.sidebar button:hover{background:#163832}.sidebar #logoutBtn{margin-top:auto}.content{padding:32px;flex:1;min-width:0}.content header,.row{display:flex;align-items:center;justify-content:space-between;gap:16px}.content header{margin-bottom:28px}.content h1{margin:0}.stats{display:grid;grid-template-columns:repeat(4,minmax(140px,1fr));gap:16px;margin-bottom:22px}.stats article,.panel{background:#fff;border:1px solid #e0eae2;border-radius:14px;padding:22px;box-shadow:0 6px 22px #1638320a}.stats span{display:block;color:#658074}.stats strong{display:block;font-size:30px;margin-top:8px}.panel{margin-bottom:20px}.panel h2{margin-top:0}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px;border-bottom:1px solid #e6eee8}th{font-size:12px;color:#658074;text-transform:uppercase}td input{width:110px;padding:8px;border:1px solid #cbd9cf;border-radius:7px}td button{border:0;background:#163832;color:#fff;padding:8px 12px;border-radius:7px}.status{padding:4px 9px;border-radius:20px;background:#e5f4e9;color:#17633b;font-size:12px}.empty{color:#71877b;padding:20px;text-align:center}dialog{border:0;border-radius:16px;padding:26px;width:min(620px,94vw);box-shadow:0 20px 80px #0004}dialog::backdrop{background:#001b1880}dialog input,dialog textarea,dialog select{color:#163832;background:#fff;border-color:#cbd9cf}dialog form{max-height:80vh;overflow:auto}.toast{position:fixed;bottom:22px;right:22px;background:#051f20;color:#fff;padding:12px 18px;border-radius:9px;display:none}.toast.show{display:block}@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.sidebar{width:180px;padding:14px}.content{padding:18px}}@media(max-width:560px){.app{display:block}.sidebar{width:100%;flex-direction:row;flex-wrap:wrap}.sidebar .brand{width:100%}.content{padding:14px}.stats{grid-template-columns:1fr 1fr}}
 /* Room availability selector */
 td .availability-select{min-width:140px;padding:8px;border:1px solid #cbd9cf;border-radius:7px;background:#fff;color:#163832;}
+/* Sri Krishna Grand Admin Logo */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.brand-text span {
+    font-size: 16px;
+    font-weight: 700;
+    color: inherit;
+}
+
+.brand-text small {
+    font-size: 9px;
+    letter-spacing: 2px;
+}
