@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Story | Sri Krishna Grand Rooms & Hall</title>
+  <meta name="description" content="Read the latest travel stories from Sri Krishna Grand, Kanyakumari.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="blog-modern.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">SK</span><span><strong>SRI KRISHNA GRAND</strong><small>ROOMS &amp; HALL · KANYAKUMARI</small></span></a>
+    <nav><a href="index.html">Home</a><a href="rooms.html">Rooms</a><a href="tourist-places.html">Explore</a><a class="active" href="blog.html">Journal</a><a class="nav-cta" href="booking.html">Book your stay <span>↗</span></a></nav>
+  </header>
+  <main class="post-main">
+    <a class="back-link" href="blog.html">← Back to journal</a>
+    <div id="postLoading" class="loading-card">Loading story…</div>
+    <article id="postArticle" hidden>
+      <header class="post-header"><span id="postDate" class="eyebrow"></span><h1 id="postTitle"></h1><p id="postExcerpt"></p></header>
+      <img id="postImage" class="post-cover" alt="">
+      <div id="postContent" class="post-content"></div>
+    </article>
+    <div id="postError" class="empty-state" hidden><span>✳</span><h3>Story not found</h3><p>This article may have been removed or is not published.</p><a class="text-link" href="blog.html">Return to journal →</a></div>
+  </main>
+  <footer class="site-footer"><a class="brand" href="index.html"><span class="brand-mark">SK</span><span><strong>SRI KRISHNA GRAND</strong><small>ROOMS &amp; HALL · KANYAKUMARI</small></span></a><p>Thoughtful stays. Meaningful journeys.</p><span>© <span id="year"></span> Sri Krishna Grand Rooms &amp; Hall</span></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    window.SUPABASE_URL = "https://wooiigiwmdpsvcetzemt.supabase.co";
+    window.SUPABASE_PUBLISHABLE_KEY = "sb_publishable_3WzPOYE82hSs7xW8xYAcvA_vGvLqdIv";
+  </script>
+  <script src="blog-post.js"></script>
+</body>
+</html>
