@@ -2,6 +2,11 @@ const {createClient}=supabase;
 const db=createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY);
 const $=id=>document.getElementById(id);
 let rooms=[],blogs=[],toastTimer;
+const blogEditor = new Quill("#blogContentEditor", {
+ theme: "snow",
+ modules: { toolbar: "#blogToolbar" },
+ placeholder: "Write your blog article here..."
+});
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slugify=s=>s.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 function toast(s){$("toast").textContent=s;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),3000)}
@@ -51,10 +56,10 @@ function render(){
  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>deleteBlog(b.dataset.del));
 }
 async function saveRoom(id){const price=Number($("price-"+id).value);const is_active=$("availability-"+id).value==="true";if(!Number.isFinite(price)||price<0){toast("Enter a valid price.");return;}const {error}=await db.from("rooms").update({price,is_active}).eq("id",id);if(error)toast(error.message);else{toast("Room price and availability saved.");await refresh();}}
-function openBlog(b=null){$("blogForm").reset();$("blogId").value=b?.id||"";$("blogDialogHeading").textContent=b?"Edit blog":"New blog";$("blogTitle").value=b?.title||"";$("blogSlug").value=b?.slug||"";$("blogExcerpt").value=b?.excerpt||"";$("blogContent").value=b?.content||"";$("blogImage").value=b?.featured_image_url||"";$("seoTitle").value=b?.seo_title||"";$("metaDescription").value=b?.meta_description||"";$("blogStatus").value=b?.status||"Draft";$("blogDialog").showModal();}
+function openBlog(b=null){$("blogForm").reset();$("blogId").value=b?.id||"";$("blogDialogHeading").textContent=b?"Edit blog":"New blog";$("blogTitle").value=b?.title||"";$("blogSlug").value=b?.slug||"";$("blogExcerpt").value=b?.excerpt||"";blogEditor.root.innerHTML=b?.content||"";$("blogImage").value=b?.featured_image_url||"";$("seoTitle").value=b?.seo_title||"";$("metaDescription").value=b?.meta_description||"";$("blogStatus").value=b?.status||"Draft";$("blogDialog").showModal();}
 $("newBlogBtn").onclick=()=>openBlog();$("cancelBlogBtn").onclick=()=>$("blogDialog").close();
 $("blogTitle").addEventListener("input",()=>{if(!$("blogId").value)$("blogSlug").value=slugify($("blogTitle").value)});
-$("blogForm").addEventListener("submit",async e=>{e.preventDefault();const id=$("blogId").value||null,status=$("blogStatus").value;const payload={title:$("blogTitle").value.trim(),slug:slugify($("blogSlug").value),excerpt:$("blogExcerpt").value,content:$("blogContent").value,featured_image_url:$("blogImage").value||null,seo_title:$("seoTitle").value,meta_description:$("metaDescription").value,status,published_at:status==="Published"?new Date().toISOString():null};let result;if(id)result=await db.from("blogs").update(payload).eq("id",id);else{const {data:{user}}=await db.auth.getUser();result=await db.from("blogs").insert({...payload,author_id:user.id});}if(result.error){toast(result.error.message);return;}$("blogDialog").close();toast("Blog saved.");await refresh();});
+$("blogForm").addEventListener("submit",async e=>{e.preventDefault();const id=$("blogId").value||null,status=$("blogStatus").value;const articleText=blogEditor.getText().trim();if(!articleText){toast("Please write the blog content.");return;}const payload={title:$("blogTitle").value.trim(),slug:slugify($("blogSlug").value),excerpt:$("blogExcerpt").value,content:blogEditor.root.innerHTML,featured_image_url:$("blogImage").value||null,seo_title:$("seoTitle").value,meta_description:$("metaDescription").value,status,published_at:status==="Published"?new Date().toISOString():null};let result;if(id)result=await db.from("blogs").update(payload).eq("id",id);else{const {data:{user}}=await db.auth.getUser();result=await db.from("blogs").insert({...payload,author_id:user.id});}if(result.error){toast(result.error.message);return;}$("blogDialog").close();toast("Blog saved.");await refresh();});
 async function deleteBlog(id){if(!confirm("Delete this blog permanently?"))return;const {error}=await db.from("blogs").delete().eq("id",id);if(error)toast(error.message);else{toast("Blog deleted.");await refresh();}}
 document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>{document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));$("page-"+b.dataset.page).classList.remove("hidden");$("pageTitle").textContent=b.textContent.trim();});
 $("logoutBtn").onclick=async()=>{await db.auth.signOut();showLogin();};
