@@ -15,7 +15,7 @@
     try {
       const { data, error } = await client.from("blogs")
         .select("title,slug,excerpt,content,featured_image_url,seo_title,meta_description,published_at,status")
-        .eq("slug", slug).eq("status", "published").single();
+        .eq("slug", slug).ilike("status", "published").single();
       if (error || !data) return showError();
 
       document.title = `${data.seo_title || data.title} | Sri Krishna Grand`;
