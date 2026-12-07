@@ -43,7 +43,7 @@
       const { data, error: queryError } = await client
         .from("blogs")
         .select("id,title,slug,excerpt,featured_image_url,published_at,created_at,status")
-        .eq("status", "published")
+        .ilike("status", "published")
         .order("published_at", { ascending: false, nullsFirst: false });
       if (queryError) throw queryError;
       posts = data || [];
