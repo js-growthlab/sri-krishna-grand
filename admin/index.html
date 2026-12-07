@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sri Krishna Grand | Admin</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<section id="loginScreen" class="login-screen">
+ <form id="loginForm" class="auth-card">
+  <div class="brand">✿ <span>Sri Krishna Grand</span><small>ROOMS &amp; HALL</small></div>
+  <h1>Admin Login</h1><p>Sign in to manage room prices and blog content.</p>
+  <label>Email address</label><input id="loginEmail" type="email" required autocomplete="username">
+  <label>Password</label><input id="loginPassword" type="password" required autocomplete="current-password">
+  <button class="primary" type="submit">Sign in</button>
+  <button class="link-button" id="forgotPasswordBtn" type="button">Forgot password?</button>
+  <div id="loginError" class="error" role="alert"></div>
+ </form>
+</section>
+
+<section id="recoveryScreen" class="login-screen hidden">
+ <form id="recoveryForm" class="auth-card">
+  <div class="brand">✿ <span>Sri Krishna Grand</span><small>ROOMS &amp; HALL</small></div>
+  <h1>Create new password</h1><p>Choose a new password for your admin account.</p>
+  <label>New password</label><input id="newPassword" type="password" minlength="8" required autocomplete="new-password">
+  <label>Confirm new password</label><input id="confirmPassword" type="password" minlength="8" required autocomplete="new-password">
+  <button class="primary" type="submit">Update password</button>
+  <div id="recoveryMessage" class="error" role="status"></div>
+ </form>
+</section>
+
+<div id="app" class="app hidden">
+ <aside class="sidebar"><div class="brand">✿ <span>Sri Krishna Grand</span><small>ROOMS &amp; HALL</small></div>
+  <button data-page="dashboard">Dashboard</button><button data-page="pricing">Room Pricing</button><button data-page="blogs">Blog Management</button>
+  <button id="logoutBtn">Log out</button>
+ </aside>
+ <main class="content">
+  <header><h1 id="pageTitle">Dashboard</h1><span id="userName">Administrator</span></header>
+  <section id="page-dashboard" class="page">
+   <div class="stats">
+    <article><span>Active rooms</span><strong id="statRooms">—</strong></article>
+    <article><span>Room types</span><strong id="statRates">—</strong></article>
+    <article><span>Published blogs</span><strong id="statPublished">—</strong></article>
+    <article><span>Draft blogs</span><strong id="statDrafts">—</strong></article>
+   </div>
+   <article class="panel"><h2>Room price overview</h2><div class="table-wrap"><table><thead><tr><th>Room</th><th>Normal rate</th><th>Weekend rate</th></tr></thead><tbody id="dashRooms"></tbody></table></div></article>
+  </section>
+  <section id="page-pricing" class="page hidden"><article class="panel"><h2>Room pricing</h2><p>Room photographs remain in your GitHub repository.</p><div class="table-wrap"><table><thead><tr><th>Room</th><th>Normal ₹</th><th>Weekend ₹</th><th>Availability</th><th></th></tr></thead><tbody id="pricingTable"></tbody></table></div></article></section>
+  <section id="page-blogs" class="page hidden"><article class="panel"><div class="row"><h2>Blog management</h2><button class="primary" id="newBlogBtn">New blog</button></div><div class="table-wrap"><table><thead><tr><th>Title</th><th>Status</th><th>Updated</th><th>Actions</th></tr></thead><tbody id="blogsTable"></tbody></table></div></article></section>
+ </main>
+</div>
+
+<dialog id="blogDialog"><form id="blogForm" method="dialog">
+ <h2 id="blogDialogHeading">New blog</h2><input id="blogId" type="hidden">
+ <label>Title</label><input id="blogTitle" required>
+ <label>Slug</label><input id="blogSlug" required>
+ <label>Excerpt</label><textarea id="blogExcerpt"></textarea>
+ <label>Content</label><textarea id="blogContent" rows="7" required></textarea>
+ <label>Featured image URL / GitHub path</label><input id="blogImage">
+ <label>SEO title</label><input id="seoTitle">
+ <label>Meta description</label><textarea id="metaDescription"></textarea>
+ <label>Status</label><select id="blogStatus"><option>Draft</option><option>Published</option></select>
+ <div class="row"><button type="button" id="cancelBlogBtn">Cancel</button><button class="primary" id="saveBlogBtn" type="submit">Save blog</button></div>
+</form></dialog>
+<div id="toast" class="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script><script src="js/app.js"></script>
+</body></html>
